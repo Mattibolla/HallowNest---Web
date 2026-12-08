@@ -21,18 +21,18 @@ A API será iniciada no endereço:
 http://localhost:112
 ```
 
-Não feche esse terminal enquanto estiver utilizando o projeto.
+Não feche esse terminal enquanto estiver utilizando o projeto
 
 2. Iniciar o site HTML
 
 Abra um segundo terminal no VS Code e execute:
 
 ```powershell
-cd "C:\Users\mateu\Downloads\Hallownest - Web"
+cd "C:\Users\user do computador\pasta que esta localizada o projeto\Hallownest - Web"
 npx.cmd http-server -p 5500
 ```
 
-Esse comando inicia o servidor responsável por abrir os arquivos HTML, CSS e JavaScript.
+Esse comando inicia o servidor responsável por abrir os arquivos HTML, CSS e JavaScript
 
 3. Acessar o site
 
@@ -42,21 +42,20 @@ Depois de iniciar os dois servidores, abra o navegador e acesse:
 http://localhost:5500
 ```
 
-O site Hallownest - Web será exibido no navegador, enquanto a API continuará funcionando separadamente.
-
+O projeto do grupo que é o Hallownest - Web vai ser aberto no navegador
 4. Encerrar os servidores
 
 Para encerrar os servidores:
 
-1. Selecione o primeiro terminal.
+1. Selecione o primeiro terminal
 2. Pressione `Ctrl + C`.
-3. Selecione o segundo terminal.
+3. Selecione o segundo terminal
 4. Pressione `Ctrl + C`.
 
 Os dois servidores serão encerrados.
 
 5. Observações
-- É necessário manter os dois terminais abertos enquanto utiliza o projeto.
+- É necessário manter os dois terminais abertos enquanto utiliza o projeto
 - O Node.js e o npm precisam estar instalados no computador
 - O site é acessado pela porta `5500`, enquanto a API utiliza a porta `112`
 
