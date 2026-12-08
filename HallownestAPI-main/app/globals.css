@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans:
+    "Geist", "Geist Fallback", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular,
+    "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-heading:
+    "Outfit", "Outfit Fallback", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-vessel: var(--vessel);
+  --color-soul: var(--soul);
+  --color-silk: var(--silk);
+  --color-void: var(--void);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Palette tuned toward Hallownest: light mode reads like a bleached map of
+ * the Crossroads (warm parchment with a cool cyan kiss), dark mode leans into
+ * the City of Tears / Greenpath blue-teal void. The `--vessel` token doubles
+ * as the "soul" hue that drives motes and light beams in <Atmosphere />.
+ */
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.006 220);
+  --foreground: oklch(0.2 0.025 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.025 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.025 250);
+  --primary: oklch(0.52 0.13 220);
+  --primary-foreground: oklch(0.99 0.003 220);
+  --secondary: oklch(0.96 0.012 220);
+  --secondary-foreground: oklch(0.24 0.025 250);
+  --muted: oklch(0.965 0.008 220);
+  --muted-foreground: oklch(0.5 0.022 240);
+  --accent: oklch(0.94 0.022 220);
+  --accent-foreground: oklch(0.24 0.025 250);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.012 220);
+  --input: oklch(0.92 0.012 220);
+  --ring: oklch(0.52 0.13 220);
+  --chart-1: oklch(0.52 0.13 220);
+  --chart-2: oklch(0.65 0.15 200);
+  --chart-3: oklch(0.7 0.12 160);
+  --chart-4: oklch(0.6 0.18 30);
+  --chart-5: oklch(0.5 0.2 320);
+  --radius: 0.625rem;
+
+  --vessel: oklch(0.62 0.13 215);
+  --soul: oklch(0.86 0.08 210);
+  --silk: oklch(0.78 0.13 30);
+  --void: oklch(0.2 0.04 270);
+
+  --sidebar: oklch(0.985 0.006 220);
+  --sidebar-foreground: oklch(0.2 0.025 250);
+  --sidebar-primary: oklch(0.52 0.13 220);
+  --sidebar-primary-foreground: oklch(0.99 0.003 220);
+  --sidebar-accent: oklch(0.96 0.012 220);
+  --sidebar-accent-foreground: oklch(0.24 0.025 250);
+  --sidebar-border: oklch(0.9 0.012 220);
+  --sidebar-ring: oklch(0.52 0.13 220);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.12 0.022 240);
+  --foreground: oklch(0.96 0.006 220);
+  --card: oklch(0.16 0.025 240);
+  --card-foreground: oklch(0.96 0.006 220);
+  --popover: oklch(0.16 0.025 240);
+  --popover-foreground: oklch(0.96 0.006 220);
+  --primary: oklch(0.8 0.13 210);
+  --primary-foreground: oklch(0.12 0.022 240);
+  --secondary: oklch(0.23 0.028 240);
+  --secondary-foreground: oklch(0.96 0.006 220);
+  --muted: oklch(0.21 0.025 240);
+  --muted-foreground: oklch(0.7 0.02 220);
+  --accent: oklch(0.26 0.035 230);
+  --accent-foreground: oklch(0.96 0.006 220);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.8 0.13 210);
+  --chart-1: oklch(0.8 0.13 210);
+  --chart-2: oklch(0.72 0.14 195);
+  --chart-3: oklch(0.75 0.13 160);
+  --chart-4: oklch(0.68 0.18 30);
+  --chart-5: oklch(0.6 0.22 320);
+
+  --vessel: oklch(0.8 0.13 210);
+  --soul: oklch(0.9 0.08 200);
+  --silk: oklch(0.78 0.13 30);
+  --void: oklch(0.08 0.035 265);
+
+  --sidebar: oklch(0.14 0.022 240);
+  --sidebar-foreground: oklch(0.96 0.006 220);
+  --sidebar-primary: oklch(0.8 0.13 210);
+  --sidebar-primary-foreground: oklch(0.12 0.022 240);
+  --sidebar-accent: oklch(0.23 0.028 240);
+  --sidebar-accent-foreground: oklch(0.96 0.006 220);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.8 0.13 210);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  :where(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * View Transitions API — circular clip-path reveal for the theme toggle.
+ *
+ * The animation itself is driven from JS via Element.animate() because the
+ * origin point and radius are per-click. Here we just disable the default
+ * cross-fade and stack the new layer on top, then keep the toggle button
+ * anchored above both snapshots so the reveal feels rooted to it.
+ *
+ * Browsers without the API (Firefox today, Safari < 18) ignore these rules,
+ * and the JS path falls back to an instant theme swap.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 0;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+[data-theme-toggle] {
+  view-transition-name: theme-toggle;
+}
+::view-transition-group(theme-toggle) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+@layer utilities {
+  .glow-vessel {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--vessel) 30%, transparent),
+      0 0 32px -8px color-mix(in oklab, var(--vessel) 50%, transparent);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 48px 48px;
+  }
+
+  /*
+   * Hollow Knight "soul mote" — a single drifting dust speck that rises from
+   * below the viewport with a slight horizontal sway. Per-mote randomness
+   * (left, size, drift, duration, delay, opacity) is injected as inline style
+   * by <Atmosphere /> so each one feels organic without us having to ship
+   * one keyframe block per mote.
+   */
+  .hk-mote {
+    position: absolute;
+    bottom: -8px;
+    display: block;
+    border-radius: 9999px;
+    /*
+     * Light mode: ink-like dust speck. We mix the teal `--vessel` toward
+     * `--foreground` (a near-black) so the dot reads clearly against the
+     * pale parchment bg — closer to the floating particles in the Abyss
+     * than the soft glowing souls of City of Tears.
+     */
+    background: color-mix(in oklab, var(--vessel) 35%, var(--foreground));
+    box-shadow:
+      0 0 4px 0.5px color-mix(in oklab, var(--vessel) 40%, transparent),
+      0 0 12px 2px color-mix(in oklab, var(--vessel) 18%, transparent);
+    opacity: 0;
+    animation-name: hk-mote-rise;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+  .dark .hk-mote {
+    /* Dark mode: glowing soul wisp — bright cyan core with a generous halo. */
+    background: color-mix(in oklab, var(--vessel) 70%, white);
+    box-shadow:
+      0 0 8px 2px color-mix(in oklab, var(--vessel) 50%, transparent),
+      0 0 22px 4px color-mix(in oklab, var(--vessel) 22%, transparent);
+  }
+
+  /*
+   * Volumetric light cone falling from the top of the page — think the
+   * shafts cutting through Greenpath or the City of Tears windows.
+   */
+  .hk-light-beam {
+    background:
+      radial-gradient(
+        ellipse 60% 100% at 50% -10%,
+        color-mix(in oklab, var(--vessel) 22%, transparent),
+        transparent 70%
+      );
+  }
+
+  /*
+   * Drifting mist hugging the bottom of the viewport. Pairs with the motes,
+   * which appear to dissolve out of it.
+   */
+  .hk-mist {
+    background:
+      linear-gradient(
+        to top,
+        color-mix(in oklab, var(--vessel) 18%, transparent),
+        transparent 75%
+      );
+  }
+}
+
+@keyframes hk-mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--mote-opacity, 0.6);
+  }
+  92% {
+    opacity: var(--mote-opacity, 0.6);
+  }
+  100% {
+    transform: translate3d(var(--mote-drift, 0px), -110vh, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-mote {
+    animation: none;
+    opacity: 0;
+  }
+}

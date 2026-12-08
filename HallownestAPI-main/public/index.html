@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore personagens, chefes, regiões, amuletos e habilidades de Hollow Knight.">
+  <title>Hallownest - Web
+  </title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="./index.html">HALLOWNEST - WEB</a>
+    <p class="eyebrow">AVISO: As informações da API estão em inglês</p>
+
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">HOLLOW KNIGHT</p>
+      <h1>Descubra Hallownest</h1>
+      <p>Pesquise os personagens e coisas de Hollow Knight</p>
+    </section>
+
+    <section class="controles" aria-label="Pesquisa e filtros">
+      <form id="formBusca">
+        <label class="sr-only" for="pesquisa">Pesquisar</label>
+        <input id="pesquisa" type="search" placeholder="Digite um nome..." autocomplete="off">
+        <label class="sr-only" for="categoria">Categoria</label>
+        <select id="categoria">
+          <option value="boss">Chefes</option>
+          <option value="character">Personagens e inimigos</option>
+          <option value="area">Regiões</option>
+          <option value="charm">Amuletos</option>
+          <option value="skill">Habilidades</option>
+        </select>
+        <button type="submit">Pesquisar</button>
+      </form>
+    </section>
+
+    <section class="secao-resultados" aria-live="polite">
+      <div class="linha-titulo">
+        <h2 id="tituloResultados">Chefes</h2>
+        <p id="mensagem">Carregando...</p>
+      </div>
+      <div id="resultados" class="grade"></div>
+      <nav class="paginacao" aria-label="Paginação">
+        <button id="anterior" type="button" disabled>← Anterior</button>
+        <span id="paginaAtual">Página 1</span>
+        <button id="proximo" type="button" disabled>Próxima →</button>
+      </nav>
+    </section>
+
+    <section id="painelDetalhes" class="detalhes" hidden aria-live="polite">
+      <div class="detalhes-cabecalho">
+        <h2>Detalhes</h2>
+        <button id="fecharDetalhes" class="botao-secundario" type="button">Fechar</button>
+      </div>
+      <div id="conteudoDetalhes"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto acadêmico feito por Mateus Tibolla e Gustavo Rampom Flores</p>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

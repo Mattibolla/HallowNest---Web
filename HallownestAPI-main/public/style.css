@@ -1,0 +1,237 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* Cabeçalho */
+.topo {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+.marca {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.marca span {
+    color: #888;
+}
+
+.topo p {
+    color: #999;
+    margin-top: 8px;
+}
+
+/* Conteúdo principal */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.intro {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.eyebrow {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.intro h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #aaa;
+}
+
+/* Pesquisa */
+.controles {
+    margin-bottom: 40px;
+}
+
+#formBusca {
+    display: flex;
+    gap: 10px;
+}
+
+input, select, button {
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #111;
+    color: white;
+    font-size: 14px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+}
+
+select {
+    cursor: pointer;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Resultados */
+.linha-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.linha-titulo p {
+    color: #999;
+    font-size: 14px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.card button {
+    width: 100%;
+}
+
+/* Paginação */
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.paginacao span {
+    color: #aaa;
+}
+
+/* Detalhes */
+.detalhes {
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.detalhes[hidden] {
+    display: none;
+}
+
+.detalhes-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.botao-secundario {
+    padding: 8px 15px;
+}
+
+#conteudoDetalhes p {
+    margin: 12px 0;
+    color: #ccc;
+}
+
+#conteudoDetalhes img {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 4px;
+}
+
+/* Rodapé */
+footer {
+    border-top: 1px solid #333;
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Acessibilidade */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    #formBusca {
+        flex-direction: column;
+    }
+
+    .linha-titulo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+    }
+}
